@@ -1,0 +1,392 @@
+{
+    "model_name": "Bagging",
+    "scenario": "Skenario 3 - Tuning",
+    "target": "ingin_pindah_kerja",
+    "metrics": {
+        "accuracy": 0.8982,
+        "precision": 0.8110367892976589,
+        "recall": 0.7741420590582602,
+        "f1_score": 0.7921600653327889
+    },
+    "features": [
+        "kode_kota",
+        "indeks_pembangunan_kota",
+        "jenis_kelamin",
+        "pengalaman_relevan",
+        "status_kuliah",
+        "pendidikan",
+        "jurusan",
+        "lama_pengalaman_thn",
+        "ukuran_perusahaan",
+        "tipe_perusahaan",
+        "jeda_pindah_kerja_thn",
+        "jam_pelatihan",
+        "sumber_info",
+        "skor_tes_awal",
+        "jumlah_modul_selesai",
+        "skor_kepuasan_kerja",
+        "persentase_kenaikan_gaji",
+        "jarak_rumah_ke_kantor_km",
+        "kegiatan_ekstrakurikuler",
+        "akses_lamaran_linkedin",
+        "estimasi_gaji_bulanan_juta",
+        "sertifikasi_it",
+        "departemen_asal",
+        "region_asal"
+    ],
+    "feature_info": {
+        "kode_kota": {
+            "type": "categorical",
+            "options": [
+                "k1",
+                "k10",
+                "k100",
+                "k101",
+                "k102",
+                "k103",
+                "k104",
+                "k105",
+                "k106",
+                "k107",
+                "k109",
+                "k11",
+                "k111",
+                "k114",
+                "k115",
+                "k116",
+                "k117",
+                "k118",
+                "k12",
+                "k120",
+                "k121",
+                "k123",
+                "k126",
+                "k127",
+                "k128",
+                "k129",
+                "k13",
+                "k131",
+                "k133",
+                "k134",
+                "k136",
+                "k138",
+                "k139",
+                "k14",
+                "k140",
+                "k141",
+                "k142",
+                "k143",
+                "k144",
+                "k145",
+                "k146",
+                "k149",
+                "k150",
+                "k152",
+                "k155",
+                "k157",
+                "k158",
+                "k159",
+                "k16",
+                "k160",
+                "k162",
+                "k165",
+                "k166",
+                "k167",
+                "k173",
+                "k175",
+                "k176",
+                "k179",
+                "k18",
+                "k180",
+                "k19",
+                "k2",
+                "k20",
+                "k21",
+                "k23",
+                "k24",
+                "k25",
+                "k26",
+                "k27",
+                "k28",
+                "k30",
+                "k31",
+                "k33",
+                "k36",
+                "k37",
+                "k39",
+                "k40",
+                "k41",
+                "k42",
+                "k43",
+                "k44",
+                "k45",
+                "k46",
+                "k48",
+                "k50",
+                "k53",
+                "k54",
+                "k55",
+                "k57",
+                "k59",
+                "k61",
+                "k62",
+                "k64",
+                "k65",
+                "k67",
+                "k69",
+                "k7",
+                "k70",
+                "k71",
+                "k72",
+                "k73",
+                "k74",
+                "k75",
+                "k76",
+                "k77",
+                "k78",
+                "k79",
+                "k8",
+                "k80",
+                "k81",
+                "k82",
+                "k83",
+                "k84",
+                "k89",
+                "k9",
+                "k90",
+                "k91",
+                "k93",
+                "k94",
+                "k97",
+                "k98",
+                "k99"
+            ],
+            "default": "k103"
+        },
+        "indeks_pembangunan_kota": {
+            "type": "numeric",
+            "is_int": false,
+            "default": 0.91,
+            "min": 0.448,
+            "max": 0.9490000000000001
+        },
+        "jenis_kelamin": {
+            "type": "categorical",
+            "options": [
+                "lainnya",
+                "laki-laki",
+                "perempuan"
+            ],
+            "default": "laki-laki"
+        },
+        "pengalaman_relevan": {
+            "type": "categorical",
+            "options": [
+                "ada",
+                "tidak ada"
+            ],
+            "default": "ada"
+        },
+        "status_kuliah": {
+            "type": "categorical",
+            "options": [
+                "kuliah paruh waktu",
+                "kuliah penuh waktu",
+                "tidak kuliah"
+            ],
+            "default": "tidak kuliah"
+        },
+        "pendidikan": {
+            "type": "categorical",
+            "options": [
+                "s1",
+                "s2",
+                "s3",
+                "sd",
+                "sma"
+            ],
+            "default": "s1"
+        },
+        "jurusan": {
+            "type": "categorical",
+            "options": [
+                "bisnis",
+                "humaniora",
+                "lainnya",
+                "seni",
+                "stem",
+                "tanpa jurusan"
+            ],
+            "default": "stem"
+        },
+        "lama_pengalaman_thn": {
+            "type": "numeric",
+            "is_int": true,
+            "default": 9.0,
+            "min": 0.0,
+            "max": 21.0
+        },
+        "ukuran_perusahaan": {
+            "type": "categorical",
+            "options": [
+                "10-49",
+                "100-500",
+                "1000-4999",
+                "10000+",
+                "50-99",
+                "500-999",
+                "5000-9999",
+                "<10"
+            ],
+            "default": "50-99"
+        },
+        "tipe_perusahaan": {
+            "type": "categorical",
+            "options": [
+                "lainnya",
+                "lsm",
+                "sektor publik",
+                "startup berpendanaan",
+                "startup tahap awal",
+                "swasta (pt)"
+            ],
+            "default": "swasta (pt)"
+        },
+        "jeda_pindah_kerja_thn": {
+            "type": "numeric",
+            "is_int": true,
+            "default": 1.0,
+            "min": 0.0,
+            "max": 5.0
+        },
+        "jam_pelatihan": {
+            "type": "numeric",
+            "is_int": true,
+            "default": 47.0,
+            "min": 1.0,
+            "max": 470.0
+        },
+        "sumber_info": {
+            "type": "categorical",
+            "options": [
+                "iklan",
+                "instagram",
+                "linkedin",
+                "teman",
+                "website kampus"
+            ],
+            "default": "linkedin"
+        },
+        "skor_tes_awal": {
+            "type": "numeric",
+            "is_int": false,
+            "default": 61.9,
+            "min": 11.1,
+            "max": 100.0
+        },
+        "jumlah_modul_selesai": {
+            "type": "numeric",
+            "is_int": true,
+            "default": 6.0,
+            "min": 0.0,
+            "max": 44.0
+        },
+        "skor_kepuasan_kerja": {
+            "type": "numeric",
+            "is_int": false,
+            "default": 69.3,
+            "min": 30.0,
+            "max": 90.0
+        },
+        "persentase_kenaikan_gaji": {
+            "type": "numeric",
+            "is_int": false,
+            "default": 11.35,
+            "min": 0.0,
+            "max": 20.0
+        },
+        "jarak_rumah_ke_kantor_km": {
+            "type": "numeric",
+            "is_int": true,
+            "default": 30.0,
+            "min": 1.0,
+            "max": 60.0
+        },
+        "kegiatan_ekstrakurikuler": {
+            "type": "categorical",
+            "options": [
+                "olahraga",
+                "relawan",
+                "seni",
+                "tidak ada"
+            ],
+            "default": "relawan"
+        },
+        "akses_lamaran_linkedin": {
+            "type": "categorical",
+            "options": [
+                "kadang",
+                "sering",
+                "tidak pernah"
+            ],
+            "default": "tidak pernah"
+        },
+        "estimasi_gaji_bulanan_juta": {
+            "type": "numeric",
+            "is_int": false,
+            "default": 17.99,
+            "min": 0.0,
+            "max": 43.85
+        },
+        "sertifikasi_it": {
+            "type": "categorical",
+            "options": [
+                "analytics translator",
+                "applied statistics pr",
+                "automl practitioner",
+                "bi dashboard master",
+                "big data architect li",
+                "certified data wrangl",
+                "cloud etl associate",
+                "computer vision start",
+                "data ethics officer",
+                "data governance basic",
+                "data science bootcamp",
+                "deep learning practit",
+                "experiment design pro",
+                "feature store admin",
+                "graph analytics cert",
+                "ml ops foundations",
+                "nlp engineer basic",
+                "python automation cer",
+                "sql performance speci",
+                "streaming data engine",
+                "tidak ada",
+                "time series specialis"
+            ],
+            "default": "tidak ada"
+        },
+        "departemen_asal": {
+            "type": "categorical",
+            "options": [
+                "fin",
+                "hr",
+                "it",
+                "mkt",
+                "ops"
+            ],
+            "default": "mkt"
+        },
+        "region_asal": {
+            "type": "categorical",
+            "options": [
+                "btn",
+                "dki",
+                "jbr",
+                "jtg",
+                "jtm"
+            ],
+            "default": "jtm"
+        }
+    }
+}
