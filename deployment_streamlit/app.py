@@ -111,7 +111,7 @@ with st.form("form_prediksi"):
 
     tombol_prediksi = st.form_submit_button(
         "Prediksi Keinginan Pindah Kerja",
-        use_container_width=True,
+        width="stretch",
     )
 
 if tombol_prediksi:
@@ -139,7 +139,7 @@ if tombol_prediksi:
                 st.progress(float(nilai))
 
         with st.expander("Lihat data yang dimasukkan"):
-            st.dataframe(data_baru, use_container_width=True)
+            st.dataframe(data_baru, width="stretch")
 
         st.caption(
             "Hasil merupakan prediksi model machine learning, bukan keputusan pasti "
