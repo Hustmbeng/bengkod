@@ -176,30 +176,13 @@ metrics = metadata.get("metrics", {})
 # ------------------------------------------------------------
 # DATA REFERENSI REAL DARI EKSPERIMEN SOAL 5 (UAS_Bengkod_mbeng.ipynb)
 # ------------------------------------------------------------
-MODEL_COMPARISON = pd.DataFrame([
-    {"Skenario": "Skenario 1 - Langsung (Leakage)", "Model": "Konvensional", "Accuracy": 0.9280, "Precision": 0.8718, "Recall": 0.8356, "F1-Score": 0.8533, "Leakage": True},
-    {"Skenario": "Skenario 1 - Langsung (Leakage)", "Model": "Bagging", "Accuracy": 0.9422, "Precision": 0.9390, "Recall": 0.8228, "F1-Score": 0.8771, "Leakage": True},
-    {"Skenario": "Skenario 1 - Langsung (Leakage)", "Model": "Voting", "Accuracy": 0.9332, "Precision": 0.8845, "Recall": 0.8436, "F1-Score": 0.8636, "Leakage": True},
-    {"Skenario": "Skenario 2 - Preprocessing", "Model": "Konvensional", "Accuracy": 0.8498, "Precision": 0.7520, "Recall": 0.5978, "F1-Score": 0.6661, "Leakage": False},
-    {"Skenario": "Skenario 2 - Preprocessing", "Model": "Bagging", "Accuracy": 0.8986, "Precision": 0.8753, "Recall": 0.6943, "F1-Score": 0.7744, "Leakage": False},
-    {"Skenario": "Skenario 2 - Preprocessing", "Model": "Voting", "Accuracy": 0.8748, "Precision": 0.7927, "Recall": 0.6776, "F1-Score": 0.7306, "Leakage": False},
-    {"Skenario": "Skenario 3 - Tuning", "Model": "Konvensional", "Accuracy": 0.8100, "Precision": 0.5914, "Recall": 0.7821, "F1-Score": 0.6735, "Leakage": False},
-    {"Skenario": "Skenario 3 - Tuning", "Model": "Bagging (Terbaik)", "Accuracy": 0.8982, "Precision": 0.8110, "Recall": 0.7741, "F1-Score": 0.7922, "Leakage": False},
-    {"Skenario": "Skenario 3 - Tuning", "Model": "Voting", "Accuracy": 0.8820, "Precision": 0.7676, "Recall": 0.7590, "F1-Score": 0.7632, "Leakage": False},
-])
+MODEL_COMPARISON = pd.DataFrame(metadata.get("model_comparison", [
+    {"Skenario": "Skenario 3 - Tuning", "Model": "Bagging (Terbaik)", "Accuracy": 0.8164, "Precision": 0.6044, "Recall": 0.7741, "F1-Score": 0.6788, "Leakage": False},
+]))
 
-FEATURE_IMPORTANCE = pd.DataFrame([
-    {"Fitur": "akses_lamaran_linkedin", "Label": "Akses Lamaran LinkedIn", "Importance": 0.19698, "Std": 0.00644},
-    {"Fitur": "skor_kepuasan_kerja", "Label": "Skor Kepuasan Kerja", "Importance": 0.09532, "Std": 0.00132},
-    {"Fitur": "ukuran_perusahaan", "Label": "Ukuran Perusahaan", "Importance": 0.04761, "Std": 0.00834},
-    {"Fitur": "persentase_kenaikan_gaji", "Label": "Persentase Kenaikan Gaji", "Importance": 0.03762, "Std": 0.00310},
-    {"Fitur": "indeks_pembangunan_kota", "Label": "Indeks Pembangunan Kota", "Importance": 0.03113, "Std": 0.00568},
-    {"Fitur": "kode_kota", "Label": "Kode Kota", "Importance": 0.02945, "Std": 0.00543},
-    {"Fitur": "status_kuliah", "Label": "Status Kuliah", "Importance": 0.01670, "Std": 0.00190},
-    {"Fitur": "pengalaman_relevan", "Label": "Pengalaman Relevan", "Importance": 0.01130, "Std": 0.00147},
-    {"Fitur": "pendidikan", "Label": "Pendidikan", "Importance": 0.00785, "Std": 0.00154},
-    {"Fitur": "estimasi_gaji_bulanan_juta", "Label": "Estimasi Gaji Bulanan", "Importance": 0.00327, "Std": 0.00325},
-])
+FEATURE_IMPORTANCE = pd.DataFrame(metadata.get("feature_importance", [
+    {"Fitur": "akses_lamaran_linkedin", "Label": "Akses Lamaran LinkedIn", "Importance": 0.13542, "Std": 0.00220},
+]))
 
 LABEL_FITUR = {
     "kode_kota": "Kode Kota",
@@ -363,13 +346,13 @@ with st.sidebar:
     st.markdown("### ⚡ Contoh Profil Demo")
     st.caption("Klik tombol di bawah untuk mengisi form otomatis saat demo/presentasi:")
 
-    if st.button("🟢 Profil Risiko Rendah (~4%)", width="stretch"):
+    if st.button("🟢 Profil Risiko Rendah (~11%)", width="stretch"):
         apply_preset("low")
         st.rerun()
-    if st.button("🟡 Profil Risiko Sedang (~58%)", width="stretch"):
+    if st.button("🟡 Profil Risiko Sedang (~61%)", width="stretch"):
         apply_preset("mid")
         st.rerun()
-    if st.button("🔴 Profil Risiko Tinggi (~89%)", width="stretch"):
+    if st.button("🔴 Profil Risiko Tinggi (~92%)", width="stretch"):
         apply_preset("high")
         st.rerun()
 
@@ -380,8 +363,8 @@ with st.sidebar:
         - **Model:** {metadata['model_name']} (Random Forest)
         - **Skenario:** {metadata['scenario']}
         - **Jumlah Fitur:** {len(features)} fitur bersih
-        - **Dataset:** 25.000 peserta
-        - **Status Leakage:** Bebas (`sudah_ajukan_resign` dihapus)
+        - **Dataset:** 25.000 data (19.158 profil unik)
+        - **Status Leakage:** Bebas target & duplicate leakage
         """
     )
     st.divider()
@@ -626,9 +609,10 @@ with tab_perf:
     st.altair_chart(chart_comp, width="stretch")
 
     st.caption(
-        "Skenario 1 berwarna merah memiliki F1 artifisial tinggi karena masih menyertakan fitur "
-        "`sudah_ajukan_resign` (target leakage). Model terbaik yang valid dipilih dari skenario bebas leakage: "
-        "**Bagging (Random Forest) — Skenario 3 Tuning (F1: 0.7922)**."
+        f"Skenario 1 berwarna merah memiliki F1 artifisial tinggi karena masih menyertakan fitur "
+        f"`sudah_ajukan_resign` (target leakage). Model terbaik yang valid dipilih dari skenario bebas leakage "
+        f"(termasuk pencegahan duplikasi profil lintas train-test via `StratifiedGroupKFold`): "
+        f"**{metadata['model_name']} (Random Forest) — {metadata['scenario']} (F1: {metrics.get('f1_score', 0):.4f})**."
     )
 
     with st.expander("Lihat tabel metrik lengkap 9 model"):
@@ -687,9 +671,9 @@ with tab_about:
             """
             - **Numerik:** `SimpleImputer(median)` → `PenangananOutlier(IQR 1.5)` → `RobustScaler()`
             - **Kategorikal:** `SimpleImputer(most_frequent)` → `OneHotEncoder(handle_unknown='ignore')`
-            - **Classifier:** `RandomForestClassifier(n_estimators=100, class_weight='balanced', random_state=42)`
-            - **Validasi:** Stratified 5-Fold CV + `RandomizedSearchCV` (`scoring='f1'`)
-            - **Data Uji:** 5.000 baris terstratifikasi (20% dari 25.000 data)
+            - **Classifier:** `RandomForestClassifier(n_estimators=100, max_depth=12, min_samples_leaf=2, class_weight='balanced', random_state=42)`
+            - **Validasi:** `StratifiedGroupKFold` 5-Fold CV + `GridSearchCV` (`scoring='f1'`) untuk mencegah kebocoran profil duplikat
+            - **Data Uji:** 5.000 baris grup-terstratifikasi (20% dari 25.000 data, 3.831 profil unik)
             """
         )
 
